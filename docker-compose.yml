@@ -40,9 +40,10 @@ services:
       start_period: 15s
     networks:
       - default
-      - feature-flags-srv
       - dokploy-network
-
+      - feature-flags-srv
+    labels:
+      - "traefik.docker.network=dokploy-network"
   db:
     expose:
       - "5432"
