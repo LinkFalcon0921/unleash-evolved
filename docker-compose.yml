@@ -15,8 +15,8 @@ services:
 
   # The Unleash server contains the Unleash configuration and
   # communicates with client SDKs and Unleash Edge
-  web:
-  container_name: "unleash_ui"
+  web-unleash-server:
+    container_name: "unleash_ui"
     image: unleashorg/unleash-server:latest
     expose: ["4242"]
     environment:
@@ -38,6 +38,11 @@ services:
       timeout: 1m
       retries: 5
       start_period: 15s
+    networks:
+      - default
+      - feature-flags-srv
+      - dokploy-network
+
   db:
     expose:
       - "5432"
@@ -60,3 +65,9 @@ services:
       timeout: 1m
       retries: 5
       start_period: 10s
+
+networks:
+  dokploy-network:
+    external: true
+  feature-flags-srv:
+    external: true
