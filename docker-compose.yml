@@ -26,9 +26,9 @@ services:
       DATABASE_SSL: "false"
       # Changing log levels:
       LOG_LEVEL: "info"
-      INIT_FRONTEND_API_TOKENS: "default:development.unleash-insecure-frontend-api-token"
+      INIT_FRONTEND_API_TOKENS: "${FRONTEND_API_KEYS}"
       # The default API token is insecure and should not be used in production.
-      INIT_BACKEND_API_TOKENS: "default:development.unleash-insecure-api-token"
+      INIT_BACKEND_API_TOKENS: "${BACKEND_API_KEYS}"
     depends_on:
       db:
         condition: service_healthy
