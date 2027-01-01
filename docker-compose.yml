@@ -16,7 +16,7 @@ services:
   # The Unleash server contains the Unleash configuration and
   # communicates with client SDKs and Unleash Edge
   web-unleash-server:
-    container_name: "unleash_ui"
+    container_name: "unleash-ui"
     image: unleashorg/unleash-server:latest
     expose: ["4242"]
     environment:
